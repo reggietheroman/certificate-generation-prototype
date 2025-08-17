@@ -21,24 +21,24 @@ function toSafeFile(name) {
   return name.replace(/[^\w.-]+/g, '_');
 }
 
-// Create an SVG overlay with the name text
-function makeNameSvg(text, opts = {}) {
+// Create an SVG overlay with given text
+function makeTextSvg(text, opts = {}) {
   const {
-    width = 1200,         // width of SVG canvas (adjust to template)
-    height = 630,         // height of SVG canvas (adjust to template)
-    fontSize = 64,        // text size
-    fontFamily = 'Arial', // or any system font installed
-    fill = '#111111',     // text color
-    y = 400,              // y position of the baseline
+    width = 1200,
+    height = 630,
+    fontSize = 64,
+    fontFamily = 'Arial',
+    fill = '#111111',
+    y = 400,
+    x = width / 2,
   } = opts;
 
-  // Center text horizontally using text-anchor="middle"
   return Buffer.from(
     `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
       <style>
-        .name { font: ${fontSize}px ${fontFamily}; fill: ${fill}; }
+        .txt { font: ${fontSize}px ${fontFamily}; fill: ${fill}; }
       </style>
-      <text x="${width / 2}" y="${y}" text-anchor="middle" class="name">${escapeHtml(text)}</text>
+      <text x="${x}" y="${y}" text-anchor="middle" class="txt">${escapeHtml(text)}</text>
     </svg>`
   );
 }
@@ -63,11 +63,12 @@ async function generateCertificate() {
   const fontSize = Math.round(W * 0.05);      // ~5% of width
   const y = Math.round(H * 0.60);             // 60% down the canvas
 
-  const svgOverlay = makeNameSvg(fullName, {
+  const svgOverlay = makeTextSvg(fullName, {
     width: W,
     height: H,
     fontSize,
     y,
+    // x: int, // defaults to width / 2 so that it is centered
     fontFamily: 'Arial',
     fill: '#1b1b1b',
   });
