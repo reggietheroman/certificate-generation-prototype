@@ -1,0 +1,21 @@
+{
+  "name": "certificate-generation",
+  "version": "1.0.0",
+  "description": "Prototype certificate generation using node.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "test"
+  },
+  "keywords": [
+    "node.js",
+    "certificate",
+    "generation"
+  ],
+  "author": "Reggie Bigornia",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "sharp": "^0.34.3"
+  }
+}
